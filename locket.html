@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locket Gold - Nâng Cấp Chính Chủ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">Locket <span>Gold</span></div>
+        <div class="badge-safe">🔒 Thanh toán an toàn</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Mở khóa <span class="gold">Locket Gold</span><br>theo cách của bạn</h1>
+        <p>Chọn gói phù hợp bên dưới. Hệ thống sẽ tự động tạo mã QR chuyển khoản để bạn quét và thanh toán.</p>
+    </section>
+
+    <!-- DANH SÁCH GÓI -->
+    <section class="packages" id="packages">
+        <!-- Gói 1 tháng -->
+        <div class="package-card" data-plan="1 Tháng" data-price="49000" onclick="selectPlan(this)">
+            <span class="package-tag tag-basic">Cơ bản</span>
+            <div class="package-name">Locket Gold</div>
+            <div class="package-price">49.000<small>đ / tháng</small></div>
+            <div class="package-desc">Dùng thử các tính năng Gold trong 1 tháng.</div>
+            <ul class="package-features">
+                <li>Không quảng cáo</li>
+                <li>Đăng ảnh từ thư viện</li>
+                <li>Xem ai đã mở Locket</li>
+            </ul>
+        </div>
+
+        <!-- Gói 1 năm (hot) -->
+        <div class="package-card" data-plan="1 Năm" data-price="399000" onclick="selectPlan(this)">
+            <span class="package-tag tag-hot">Phổ biến nhất</span>
+            <div class="package-name">Locket Gold</div>
+            <div class="package-price">399.000<small>đ / năm</small></div>
+            <div class="package-desc">Tiết kiệm hơn 30% so với gói tháng. Chọn gói này được ưu tiên.</div>
+            <ul class="package-features">
+                <li>Toàn bộ tính năng Gold</li>
+                <li>Không giới hạn bạn bè</li>
+                <li>Quay video chất lượng cao</li>
+                <li>Caption dài & nhiều icon</li>
+            </ul>
+        </div>
+
+        <!-- Gói tự chọn -->
+        <div class="package-card" data-plan="Tự chọn" data-price="0" onclick="selectPlan(this)">
+            <span class="package-tag tag-save">Linh hoạt</span>
+            <div class="package-name">Gói tùy chỉnh</div>
+            <div class="package-price" id="customPriceLabel">0<small>đ</small></div>
+            <div class="package-desc">Nhập số tiền bạn muốn ủng hộ hoặc thời hạn tùy ý.</div>
+            <ul class="package-features">
+                <li>Tự nhập số tiền</li>
+                <li>Nội dung chuyển khoản tùy chỉnh</li>
+            </ul>
+            <div style="margin-top:14px;">
+                <input type="number" id="customAmount" placeholder="Nhập số tiền (VNĐ)"
+                       style="width:100%; padding:10px 14px; border-radius:10px; border:1px solid #333; background:#0f0f0f; color:#fff; font-size:0.9rem; outline:none;"
+                       oninput="updateCustomPrice(this.value)" onclick="event.stopPropagation()">
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC QR THANH TOÁN -->
+    <section class="payment-section" id="paymentSection">
+        <div class="qr-box">
+            <h3>Quét mã để thanh toán</h3>
+            <p class="selected-info" id="selectedInfo">Chưa chọn gói</p>
+            <div class="qr-image-wrapper" id="qrWrapper">
+                <div class="qr-placeholder">Chọn gói để hiển thị QR</div>
+            </div>
+            <div class="bank-info" id="bankInfo">
+                <div class="row"><span class="label">Ngân hàng</span><span class="value">Đang cập nhật...</span></div>
+                <div class="row"><span class="label">Số tài khoản</span><span class="value">Đang cập nhật...</span></div>
+                <div class="row"><span class="label">Chủ tài khoản</span><span class="value">Đang cập nhật...</span></div>
+                <div class="row"><span class="label">Số tiền</span><span class="value gold" id="displayAmount">0đ</span></div>
+                <div class="row"><span class="label">Nội dung</span><span class="value" id="displayContent">—</span></div>
+            </div>
+            <div class="notice">
+                <strong>⚠️ Lưu ý:</strong> Đây là mã QR mô phỏng. Để nhận tiền thật, hãy cấu hình thông tin ngân hàng trong code.
+                Tuyệt đối không cung cấp mật khẩu iCloud/Apple ID cho bất kỳ ai.
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p class="warn">⚠️ Cảnh báo: Không nâng cấp Locket Gold qua tài khoản iCloud lạ. Đó là chiêu trò lừa đảo.</p>
+        <p>© 2026 Locket Gold Demo. Trang web mô phỏng giao diện, không phải dịch vụ chính thức của Locket Labs.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
